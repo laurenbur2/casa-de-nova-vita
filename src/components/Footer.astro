@@ -109,12 +109,20 @@ const links = [
     >
       <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
         <span>&copy; {year} Casa da Nova Vida. All rights reserved.</span>
-        <span aria-hidden="true" class="text-sage/50">&middot;</span>
-        <a
-          href={withBase("/terms")}
-          class="underline decoration-sage/40 underline-offset-4 transition-colors hover:text-linen"
-          >Terms &amp; Conditions</a
-        >
+        <span aria-hidden="true" class="hidden text-sage/50 xl:inline">&middot;</span>
+        <span class="flex items-center gap-x-2 whitespace-nowrap">
+          <a
+            href={withBase("/terms")}
+            class="underline decoration-sage/40 underline-offset-4 transition-colors hover:text-linen"
+            >Terms &amp; Conditions</a
+          >
+          <span aria-hidden="true" class="text-sage/50">&middot;</span>
+          <a
+            href={withBase("/privacy")}
+            class="underline decoration-sage/40 underline-offset-4 transition-colors hover:text-linen"
+            >Privacy Policy</a
+          >
+        </span>
       </p>
       <p class="max-w-xl leading-relaxed">
         Casa da Nova Vida is a nonprofit church offering a holistic path of

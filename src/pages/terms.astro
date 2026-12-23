@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { withBase } from "../lib/base";
 
 const effectiveDate = "September 2025";
 
@@ -150,6 +151,16 @@ const sections = [
                   </li>
                 ))}
               </ul>
+            )}
+            {s.heading === "7. Privacy" && (
+              <p class="mt-4 leading-relaxed text-cocoa">
+                <a
+                  href={withBase("/privacy")}
+                  class="text-pine underline decoration-gold/60 underline-offset-4 transition-colors hover:text-forest"
+                >
+                  Read our Privacy Policy
+                </a>
+              </p>
             )}
             {s.after &&
               s.after.map((p) => (
