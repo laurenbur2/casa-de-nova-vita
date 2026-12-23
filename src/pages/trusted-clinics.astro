@@ -4,6 +4,7 @@ import CTABand from "../components/CTABand.astro";
 import { withBase } from "../lib/base";
 
 const IQ = "/images/photos/clinics/ibogaquest/";
+const IR = "/images/photos/clinics/innerrealms/";
 
 // Clinics we are willing to point people toward. Written from each clinic's
 // own copy and published protocols; photos are theirs, used with permission.
@@ -24,6 +25,23 @@ const clinics = [
       { src: IQ + "terrace.jpg", alt: "A covered terrace with seating, looking out over the garden and pool" },
       { src: IQ + "common-room.jpg", alt: "The common room, with a beamed wooden ceiling and a stone fireplace" },
       { src: IQ + "garden-mountains.jpg", alt: "The garden in bloom beneath the cliffs of Tepoztlán" },
+    ],
+  },
+  {
+    name: "Inner Realms Center",
+    meta: "Cuernavaca, Morelos, Mexico · Established in 2012",
+    href: "https://innerrealmscenter.com/",
+    site: "innerrealmscenter.com",
+    body: [
+      "Founded by Blair Bromley and guided by Clinical Director Garyth Moxey, Inner Realms Center grew from a deeply personal belief in the potential of entheogenic medicines. Established in Vancouver, Canada, in 2012, the center now continues its work in Cuernavaca, Mexico. With over a decade of experience, Garyth brings both professional knowledge and lived experience to the center’s ibogaine and 5-MeO-DMT programs.",
+      "Keeping each treatment group to a maximum of four participants is a deliberate choice. It allows the team to get to know each person, understand their needs, and offer genuinely individualized care. Thorough medical screening, physician supervision, cardiac monitoring, and dedicated one-on-one nursing care during ibogaine flood-dose sessions are central to this approach.",
+      "At Inner Realms, the medicine is only one part of the journey. Preparation, human connection, and integration are equally important. This shared understanding of recovery is what brings Inner Realms Center and Casa da Nova Vida together.",
+    ],
+    gallery: [
+      { src: IR + "team.jpg", alt: "The Inner Realms Center team standing together beside the pool and garden" },
+      { src: IR + "cardiac-monitoring.jpg", alt: "Two nurses checking a guest's vital signs on a bedside monitor", focus: "80% 25%" },
+      { src: IR + "garyth-session.jpg", alt: "Clinical Director Garyth Moxey talking with a guest, clipboard in hand", focus: "80% 15%" },
+      { src: IR + "bedroom.jpg", alt: "A guest bedroom with a beamed ceiling, warm lamps and a patterned rug" },
     ],
   },
 ];
@@ -82,41 +100,40 @@ const listSchema = {
         about what one week can and cannot do.
       </p>
 
-      <div class="mt-10 space-y-8">
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
         {
           clinics.map((c) => (
-            <article class="overflow-hidden rounded-2xl border border-sand bg-parchment shadow-sm">
-              <div class="grid lg:grid-cols-2">
-                <div class="flex h-full flex-col gap-2 p-2">
+            <article class="flex flex-col overflow-hidden rounded-2xl border border-sand bg-parchment shadow-sm">
+              <div class="grid grid-cols-3 gap-1.5 p-2">
+                <img
+                  src={withBase(c.gallery[0].src)}
+                  alt={c.gallery[0].alt}
+                  class="col-span-3 h-44 w-full rounded-xl object-cover sm:h-52"
+                  loading="lazy"
+                />
+                {c.gallery.slice(1).map((g) => (
                   <img
-                    src={withBase(c.gallery[0].src)}
-                    alt={c.gallery[0].alt}
-                    class="h-56 w-full flex-1 rounded-xl object-cover sm:h-72"
+                    src={withBase(g.src)}
+                    alt={g.alt}
+                    class="h-16 w-full rounded-lg object-cover sm:h-20"
+                    style={g.focus && `object-position: ${g.focus}`}
                     loading="lazy"
                   />
-                  <div class="grid shrink-0 grid-cols-3 gap-2">
-                    {c.gallery.slice(1).map((g) => (
-                      <img
-                        src={withBase(g.src)}
-                        alt={g.alt}
-                        class="h-24 w-full rounded-xl object-cover sm:h-28"
-                        loading="lazy"
-                      />
-                    ))}
-                  </div>
-                </div>
+                ))}
+              </div>
 
-                <div class="flex flex-col p-6 sm:p-8">
-                  <p class="text-[0.7rem] uppercase tracking-[0.16em] text-clay">{c.meta}</p>
-                  <h3 class="mt-2 font-display text-2xl text-pine">{c.name}</h3>
-                  {c.body.map((p) => (
-                    <p class="mt-3 text-sm leading-relaxed text-cocoa">{p}</p>
-                  ))}
+              <div class="flex flex-1 flex-col px-5 pb-4 pt-3 sm:px-6">
+                <p class="text-[0.7rem] uppercase tracking-[0.16em] text-clay">{c.meta}</p>
+                <h3 class="mt-1.5 font-display text-2xl text-pine">{c.name}</h3>
+                {c.body.map((p) => (
+                  <p class="mt-2.5 text-sm leading-relaxed text-cocoa">{p}</p>
+                ))}
+                <div class="mt-auto pt-4">
                   <a
                     href={c.href}
                     target="_blank"
                     rel="noopener"
-                    class="mt-6 inline-flex items-center gap-1.5 self-start border-t border-sand pb-2 pt-4 text-sm font-medium text-forest transition-colors hover:text-pine"
+                    class="inline-flex items-center gap-1.5 border-t border-sand pb-2 pt-3 text-sm font-medium text-forest transition-colors hover:text-pine"
                   >
                     Visit {c.site}
                     <span aria-hidden="true">↗</span>
