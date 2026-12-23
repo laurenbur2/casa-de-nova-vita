@@ -14,11 +14,10 @@ export const FORMS_ENDPOINT = WORKER_BASE;
 // Donate page POSTs here to open a Stripe Checkout Session.
 export const DONATE_ENDPOINT = `${WORKER_BASE}/donate`;
 
-// Google Analytics 4 measurement ID (looks like "G-XXXXXXXXXX"). Create the
-// property at analytics.google.com → Admin → Data Streams → Web, then paste the
-// ID below (or set PUBLIC_GA_MEASUREMENT_ID in the build environment).
-//
-// Leave it empty and no analytics script is emitted at all — so local builds and
-// previews stay clean, and nothing breaks before the property exists.
-export const GA_MEASUREMENT_ID =
-  import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? "";
+// Google Analytics 4 measurement ID (property "casadanovavida.com"). Production
+// builds only, so local dev never pollutes the numbers. Empty = no script.
+export const GA_MEASUREMENT_ID = import.meta.env.PROD ? "G-G6QJXZPGMB" : "";
+
+// Pages with personal/health intake forms. Google's tag can auto-detect emails,
+// phone numbers and addresses, so it is never loaded here.
+export const GA_EXCLUDED_PATHS = ["/apply", "/contact"];

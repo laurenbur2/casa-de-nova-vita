@@ -3,7 +3,7 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { withBase } from "../lib/base";
-import { GA_MEASUREMENT_ID } from "../lib/config";
+import { GA_EXCLUDED_PATHS, GA_MEASUREMENT_ID } from "../lib/config";
 
 interface Props {
   title?: string;
@@ -29,6 +29,9 @@ const {
 
 const siteOrigin = Astro.site ?? new URL("https://casadanovavida.com");
 const canonical = new URL(Astro.url.pathname, siteOrigin);
+const loadAnalytics =
+  GA_MEASUREMENT_ID &&
+  !GA_EXCLUDED_PATHS.includes(Astro.url.pathname.replace(/\/$/, ""));
 const ogImage = new URL(withBase(image), siteOrigin);
 
 // Sitewide organization schema. Casa da Nova Vida is a religious church and an
@@ -104,10 +107,10 @@ const schemas = [orgSchema, ...(schema ? (Array.isArray(schema) ? schema : [sche
       rel="stylesheet"
     />
 
-    <!-- Google Analytics 4. Only emitted once GA_MEASUREMENT_ID is set in
-         src/lib/config.ts, so builds without a property stay script-free. -->
+    {/* Google Analytics 4: production only, never on form pages. See
+        src/lib/config.ts. */}
     {
-      GA_MEASUREMENT_ID && (
+      loadAnalytics && (
         <>
           <script
             is:inline
@@ -120,7 +123,10 @@ const schemas = [orgSchema, ...(schema ? (Array.isArray(schema) ? schema : [sche
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', ${JSON.stringify(GA_MEASUREMENT_ID)}, { anonymize_ip: true });
+              gtag('config', ${JSON.stringify(GA_MEASUREMENT_ID)}, {
+                allow_google_signals: false,
+                allow_ad_personalization_signals: false
+              });
             `}
           />
         </>
