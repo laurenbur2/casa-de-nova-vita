@@ -38,7 +38,7 @@ const clinics = [
       "At Inner Realms, the medicine is only one part of the journey. Preparation, human connection, and integration are equally important. This shared understanding of recovery is what brings Inner Realms Center and Casa da Nova Vida together.",
     ],
     gallery: [
-      { src: IR + "team.jpg", alt: "The Inner Realms Center team standing together beside the pool and garden" },
+      { src: IR + "team.jpg", alt: "The Inner Realms Center team standing together beside the pool and garden", focus: "50% 28%" },
       { src: IR + "cardiac-monitoring.jpg", alt: "Two nurses checking a guest's vital signs on a bedside monitor", focus: "80% 25%" },
       { src: IR + "garyth-session.jpg", alt: "Clinical Director Garyth Moxey talking with a guest, clipboard in hand", focus: "80% 15%" },
       { src: IR + "bedroom.jpg", alt: "A guest bedroom with a beamed ceiling, warm lamps and a patterned rug" },
@@ -100,7 +100,7 @@ const listSchema = {
         about what one week can and cannot do.
       </p>
 
-      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
         {
           clinics.map((c) => (
             <article class="flex flex-col overflow-hidden rounded-2xl border border-sand bg-parchment shadow-sm">
@@ -109,6 +109,7 @@ const listSchema = {
                   src={withBase(c.gallery[0].src)}
                   alt={c.gallery[0].alt}
                   class="col-span-3 h-44 w-full rounded-xl object-cover sm:h-52"
+                  style={c.gallery[0].focus && `object-position: ${c.gallery[0].focus}`}
                   loading="lazy"
                 />
                 {c.gallery.slice(1).map((g) => (
