@@ -19,6 +19,15 @@ const suggestions = [
   noindex
   lightHeader
 >
+  <!-- Old Squarespace blog posts lived under /ourstory/<slug>, and trailing-slash
+       variants of the old addresses miss the stubs in public/. Forward both. -->
+  <script is:inline>
+    (() => {
+      const path = location.pathname.toLowerCase();
+      if (path.startsWith("/ourstory/")) location.replace("/our-story/");
+      else if (path === "/ibogaineaftercare/") location.replace("/ibogaine-aftercare/");
+    })();
+  </script>
   <section class="px-6 py-10 sm:py-16 lg:px-10 lg:py-20">
     <div
       class="relative mx-auto max-w-2xl overflow-hidden rounded-[2rem] border border-sage/40 bg-gradient-to-b from-cream to-sage/35 px-8 py-10 sm:py-16 text-center sm:px-16"
